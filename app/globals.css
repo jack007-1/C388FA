@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+/* Look: obsidian and metallic gold (from the user's chosen template), matching the black and
+   silver plane logo. Deep obsidian surfaces, brushed gold borders, gold foil headings,
+   shiny gold buttons. Text stays light and high-contrast so it is always readable. */
+@theme {
+  --color-page: #09090b; /* obsidian background */
+  --color-card: #121217; /* obsidian panels */
+  --color-board: #070709; /* top bar, floating cards */
+  --color-raise: #1e1e26; /* hover, your own chat messages */
+  --color-line: #3b3424; /* brushed-gold hairlines */
+  --color-ink: #f4f4f6;
+  --color-muted: #a1a1aa;
+  --color-gold: #d4af37;
+  --color-gold-light: #f7e7a9;
+  --color-gold-ink: #070709; /* text on gold */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cinzel), ui-serif, Georgia, serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid #8ab4ff;
+  outline-offset: 2px;
+}
+
+/* ---------- obsidian + gold effects ---------- */
+
+/* faint gold glows and grain behind everything */
+body {
+  background-image:
+    radial-gradient(60rem 26rem at 50% -12rem, rgb(212 175 55 / 0.1), transparent 70%),
+    radial-gradient(28rem 28rem at -8rem 60%, rgb(184 134 11 / 0.06), transparent 70%),
+    radial-gradient(rgb(212 175 55 / 0.05) 1px, transparent 0);
+  background-size: auto, auto, 28px 28px;
+}
+
+/* liquid gold heading text (slow shimmer) */
+.gold-foil-text {
+  background: linear-gradient(135deg, #9c7322 0%, #d4af37 18%, #fff5c3 34%, #d4af37 50%, #8a6116 68%, #f5dc84 84%, #b08527 100%);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shimmer 7s ease-in-out infinite;
+}
+
+/* still, engraved gold text */
+.gold-engraved-text {
+  background: linear-gradient(180deg, #fff7d1 0%, #e5c158 45%, #b8862a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes gold-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* obsidian panel with a brushed-gold rim and a light catch along the top edge */
+/* in the components layer, so Tailwind classes like "absolute" can still override it */
+@layer components {
+  .gold-panel {
+    position: relative;
+  }
+}
+
+.gold-panel {
+  background: linear-gradient(165deg, #15151b 0%, #0b0b0e 100%);
+  border: 1px solid rgb(212 175 55 / 0.28);
+  box-shadow: 0 20px 45px -15px rgb(0 0 0 / 0.9);
+}
+
+.gold-panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 248 220 / 0.6), transparent);
+  pointer-events: none;
+}
+
+/* shiny gold button with a light sweep on hover */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #c99a3a 0%, #ecc96a 30%, #fff3c4 48%, #dcb848 68%, #b5892e 100%);
+  background-size: 160% 160%;
+  color: var(--color-gold-ink);
+  box-shadow:
+    0 1px 0 rgb(255 250 215 / 0.75) inset,
+    0 -1px 0 rgb(92 61 10 / 0.85) inset,
+    0 10px 28px -6px rgb(212 175 55 / 0.42);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background-position 0.6s ease;
+}
+
+.btn-gold::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 85%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 15%, rgb(255 255 255 / 0.7) 50%, transparent 85%);
+  transform: skewX(-22deg);
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background-position: 100% 50%;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 -1px 0 rgb(92 61 10 / 0.9) inset,
+    0 16px 36px -4px rgb(212 175 55 / 0.6);
+}
+
+.btn-gold:hover:not(:disabled)::before {
+  left: 155%;
+}
+
+.btn-gold:disabled {
+  filter: grayscale(0.6) brightness(0.7);
+}
+
+/* obsidian button with a gold rim */
+.btn-obsidian {
+  background: linear-gradient(145deg, rgb(22 22 28 / 0.9), rgb(9 9 12 / 0.95));
+  color: var(--color-gold-light);
+  border: 1px solid rgb(212 175 55 / 0.38);
+  box-shadow: 0 1px 0 rgb(255 248 220 / 0.12) inset;
+  transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-obsidian:hover:not(:disabled) {
+  border-color: rgb(247 231 169 / 0.85);
+  color: #fff;
+  box-shadow: 0 1px 0 rgb(255 248 220 / 0.25) inset, 0 10px 26px -8px rgb(212 175 55 / 0.3);
+}
+
+/* gold hairline divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(212 175 55 / 0.22) 20%, rgb(255 246 204 / 0.6) 50%, rgb(212 175 55 / 0.22) 80%, transparent);
+}
+
+/* embossed gold medallion (logo, icon badges) */
+.gold-medallion {
+  background: linear-gradient(145deg, #1b1a17, #0b0a09);
+  border: 1px solid rgb(212 175 55 / 0.45);
+  box-shadow: 0 1px 0 rgb(255 248 220 / 0.25) inset, 0 8px 20px -4px rgb(0 0 0 / 0.8), 0 0 18px rgb(212 175 55 / 0.14);
+}
+
+::selection {
+  background: rgb(212 175 55 / 0.35);
+  color: #fff8dc;
+}
+
+/* ---------- skyline at the top of the chat (components/Skyline.js) ---------- */
+/* lines draw in once, then the water arc and the lit windows fade in */
+.skyline .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: skyline-draw 2.2s ease-out 0.2s forwards;
+}
+
+.skyline .fade,
+.skyline .lights {
+  opacity: 0;
+  animation: skyline-fade 0.9s ease-out 1.9s forwards;
+}
+
+@keyframes skyline-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes skyline-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- map pins (built in components/Map3D.js) ---------- */
+
+.pin-anchor {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  transition: transform 0.18s ease;
+}
+
+.pin-dot {
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 999px;
+  background: var(--pin);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgb(27 36 64 / 0.35);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.pin-stop .pin-dot {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* name label: shown on hover / focus / when lifted */
+.pin-label {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  white-space: nowrap;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.25rem;
+  background: var(--color-board);
+  color: var(--color-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgb(27 36 64 / 0.2);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.pin-anchor:hover .pin,
+.pin-anchor:focus-visible .pin,
+.pin-anchor.is-hover .pin,
+.pin-anchor.is-focus .pin {
+  transform: translateY(-6px) scale(1.15);
+}
+
+.pin-anchor:hover .pin-label,
+.pin-anchor:focus-visible .pin-label,
+.pin-anchor.is-hover .pin-label,
+.pin-anchor.is-focus .pin-label {
+  opacity: 1;
+  transform: none;
+}
+
+/* numbered stops drop in, new or changed ones glow */
+.pin-stop {
+  animation: pin-drop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.pin-glow .pin-dot {
+  animation: pin-glow 1.2s ease-out 0.45s 3;
+}
+
+@keyframes pin-drop {
+  from {
+    transform: translateY(-28px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes pin-glow {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--pin) 70%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 18px transparent;
+  }
+}
+
+/* new or changed stop rows in the itinerary card */
+.row-glow {
+  animation: row-glow 2.4s ease-out;
+}
+
+@keyframes row-glow {
+  0%,
+  40% {
+    background: rgb(212 175 55 / 0.18);
+  }
+}
+
+/* place details panel slides in from the right */
+.slide-in {
+  animation: slide-in 0.28s ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-foil-text {
+    animation: none;
+  }
+  .btn-gold,
+  .btn-gold::before {
+    transition: none;
+  }
+  .skyline .draw,
+  .skyline .fade,
+  .skyline .lights {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .pin-stop,
+  .pin-glow .pin-dot,
+  .row-glow,
+  .slide-in {
+    animation: none;
+  }
+  .pin,
+  .pin-label {
+    transition: none;
+  }
+}
